@@ -1,17 +1,18 @@
 {
-  "nota": "Estado oficial del trámite. Se edita a mano cuando el proyecto avanza (fecha AAAA-MM-DD). 'esLey' pasa a true cuando el presidente lo sancione.",
-  "proyecto": "477/2026C",
+  "nota": "Estado oficial del trámite. Se edita a mano cuando el proyecto avanza (fecha AAAA-MM-DD). 'esLey' pasa a true cuando el presidente lo sancione. Primer y tercer debate fueron en comisiones económicas conjuntas (mensaje de urgencia).",
+  "proyecto": "477/2026C - 328/2026S",
   "esLey": false,
   "hundido": false,
   "numeroLey": "",
+  "actualizado": "2026-12-21",
   "pasos": {
-    "radicacion":   { "hecho": true,  "fecha": "2026-10-29" },
-    "ponentes":     { "hecho": false, "fecha": "" },
-    "primer":       { "hecho": false, "fecha": "" },
-    "segundo":      { "hecho": false, "fecha": "" },
-    "tercer":       { "hecho": false, "fecha": "" },
-    "cuarto":       { "hecho": false, "fecha": "" },
-    "conciliacion": { "hecho": false, "fecha": "" },
+    "radicacion":   { "hecho": true, "fecha": "2026-10-29" },
+    "ponentes":     { "hecho": true, "fecha": "2026-12-02" },
+    "primer":       { "hecho": true, "fecha": "2026-12-04" },
+    "segundo":      { "hecho": true, "fecha": "2026-12-19" },
+    "tercer":       { "hecho": true, "fecha": "2026-12-04" },
+    "cuarto":       { "hecho": true, "fecha": "2026-12-18" },
+    "conciliacion": { "hecho": true, "fecha": "2026-12-21" },
     "sancion":      { "hecho": false, "fecha": "" }
   }
 }

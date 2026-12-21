@@ -12,14 +12,14 @@ return f(B+p+u.search,{cache:'no-store',signal:o&&o.signal}).then(function(r){if
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ley de Rescate al Día · Vibras Positivas HM</title>
-<meta name="description" content="Seguimiento ciudadano a la Ley de Rescate Económico (Proyecto de Ley 477 de 2026 Cámara): qué propone, cómo le toca a su bolsillo, en qué va el trámite y las noticias del día.">
+<meta name="description" content="La Ley de Rescate Económico ya fue aprobada por el Congreso (21 dic 2026) y pasa a sanción. Qué quedó, qué se cayó, cómo le toca a su bolsillo, derecho de petición y noticias del día.">
 <meta name="theme-color" content="#0a1230">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ley de Rescate al Día">
-<meta property="og:description" content="Qué propone el PL 477, cómo le toca a su bolsillo y en qué va el trámite. Se actualiza solo.">
+<meta property="og:title" content="Ley de Rescate al Día · Aprobada por el Congreso">
+<meta property="og:description" content="El Congreso aprobó la Ley de Rescate (166 artículos). Qué quedó, qué se cayó y cómo le toca a su bolsillo. Se actualiza solo.">
 <meta property="og:image" content="https://ley-de-rescate.netlify.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -307,6 +307,30 @@ footer a{color:var(--amarillo)}
 @media(max-width:420px){.marca small{display:none}.marca b{font-size:.92rem}}
 @media(max-width:560px){.indicadores{grid-template-columns:1fr 1fr}.indicadores .ind:last-child{grid-column:1/-1}.btn-act{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.col.cambio{background:linear-gradient(160deg,rgba(255,210,63,.16),var(--tarjeta) 45%)}
+.col.cambio h3{color:var(--amarillo)}
+.col.cayo{background:linear-gradient(160deg,rgba(47,107,255,.2),var(--tarjeta) 45%)}
+.col.cayo h3{color:#8fb0ff}
+.aprobado-banda{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:18px 20px;border-radius:20px;margin-bottom:18px;background:linear-gradient(110deg,rgba(46,229,157,.22),rgba(255,210,63,.12));border:1px solid rgba(46,229,157,.55)}
+.aprobado-banda b{font-family:"Archivo Black";font-size:clamp(1.1rem,3vw,1.5rem)}
+.aprobado-banda .sello{padding:6px 12px;border-radius:999px;background:var(--verde);color:#062014;font-weight:900;font-size:.78rem;letter-spacing:.06em;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.07);box-shadow:0 0 0 8px rgba(46,229,157,.15)}}
+.votos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0}
+.voto{border-radius:18px;padding:16px;background:var(--tarjeta);border:1px solid var(--linea)}
+.voto h4{font-size:.95rem;margin-bottom:8px}
+.voto .barra-v{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#0a1230}
+.voto .si{background:var(--verde);transition:width 1.4s ease}.voto .no{background:var(--rojo);transition:width 1.4s ease}
+.voto small{display:flex;justify-content:space-between;margin-top:6px;color:var(--suave);font-weight:700}
+.peticion{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.peticion label{display:block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--suave)}
+.peticion input,.peticion textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;border-radius:12px;border:1px solid var(--linea);background:#0a1230;color:#fff;font:inherit;font-size:.92rem}
+.peticion textarea{min-height:420px;font-size:.82rem;line-height:1.45;resize:vertical}
+.peticion input:focus,.peticion textarea:focus{outline:2px solid var(--amarillo)}
+.destinos{display:grid;gap:8px;margin-top:12px}
+.destinos div{padding:10px 12px;border-radius:12px;background:#0a1230;border:1px solid var(--linea);font-size:.84rem}
+.destinos small{display:block;color:var(--suave)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.acciones a{text-decoration:none}
 </style>
 </head>
 <body>
@@ -320,6 +344,7 @@ footer a{color:var(--amarillo)}
     </div>
     <nav class="menu" id="menu">
       <a href="#hoy" data-t="mHoy">Hoy</a>
+      <a href="#aprobado" data-t="mAprobado">Lo aprobado</a>
       <a href="#tramite" data-t="mTramite">Trámite</a>
       <a href="#propone" data-t="mPropone">Qué propone</a>
       <a href="#bolsillo" data-t="mBolsillo">Su bolsillo</a>
@@ -328,6 +353,7 @@ footer a{color:var(--amarillo)}
       <a href="#voces" data-t="mVoces">Voces</a>
       <a href="#videos" data-t="mVideos">Videos</a>
       <a href="#noticias" data-t="mNoticias">Noticias</a>
+      <a href="#peticion" data-t="mPeticion">Derecho de petición</a>
       <a href="#documentos" data-t="mDocs">Documentos</a>
     </nav>
   </div>
@@ -336,12 +362,12 @@ footer a{color:var(--amarillo)}
 <section class="portada" id="inicio" style="padding:0">
   <div id="fotos"></div>
   <div class="contenedor portada-in">
-    <span class="estado" id="estado"><span class="punto"></span><span id="estadoTxt">En trámite en la Cámara</span></span>
+    <span class="estado" id="estado"><span class="punto"></span><span id="estadoTxt">Aprobada por el Congreso · sigue: sanción presidencial</span></span>
     <h1><span data-t="h1a">Ley de Rescate</span><em data-t="h1b">Económico</em></h1>
-    <p class="sub" data-t="sub">Proyecto de Ley 477 de 2026 Cámara. Qué propone, cómo le toca a su bolsillo y en qué va en el Congreso, con las noticias reales de cada día.</p>
+    <p class="sub" data-t="sub">El Congreso la aprobó en la madrugada del 21 de diciembre de 2026: 166 artículos que ahora esperan la firma del presidente. Qué quedó, qué se cayó, cómo le toca a su bolsillo y las noticias reales de cada día.</p>
     <div class="indicadores">
       <div class="ind"><b id="dias">0</b><span data-t="indDias">días en el Congreso</span></div>
-      <div class="ind"><b id="pasoN">1/8</b><span data-t="indPaso">pasos del trámite</span></div>
+      <div class="ind"><b id="pasoN">7/8</b><span data-t="indPaso">pasos del trámite</span></div>
       <div class="ind siley" id="indLey"><b id="esLey">Todavía no</b><span data-t="indLey">¿Ya es ley?</span></div>
     </div>
     <div class="pie-foto" id="pieFoto"></div>
@@ -362,6 +388,21 @@ footer a{color:var(--amarillo)}
   </div>
 </section>
 
+<section id="aprobado">
+  <div class="contenedor">
+    <div class="cabeza revelar"><div><span class="etiqueta" data-t="eAprobado">Texto final</span><h2 data-t="tAprobado">Lo que aprobó el Congreso</h2><p data-t="pAprobado">Así quedó la Ley de Rescate después de la conciliación entre Senado y Cámara. Es el texto definitivo que pasa a sanción presidencial; la mayoría de los cambios arrancaría el 1 de enero de 2027 si el presidente la firma antes de terminar el año.</p></div></div>
+    <div class="aprobado-banda revelar"><span class="sello" data-t="sello">APROBADA</span><b data-t="bandaTxt">21 de diciembre de 2026 · 166 artículos · pasa a sanción presidencial</b></div>
+    <div class="cifras revelar" id="aprCifras"></div>
+    <div class="votos revelar" id="votos"></div>
+    <div class="columnas revelar">
+      <div class="col menos"><h3 data-t="hQuedo">Lo que quedó</h3><div id="colQuedo"></div></div>
+      <div class="col cambio"><h3 data-t="hCambio">Lo que cambió en la conciliación</h3><div id="colCambio"></div></div>
+      <div class="col cayo"><h3 data-t="hCayo">Lo que se cayó</h3><div id="colCayo"></div></div>
+    </div>
+    <div class="aviso revelar" data-t="avisoAprobado">Resumen hecho con lo que publicaron El Tiempo, El Heraldo, Infobae y la Prensa del Senado el 21 de diciembre de 2026. Todavía no es ley: falta la firma del presidente y la publicación en el Diario Oficial. Cuando se publique el texto oficial, aquí se ajustan las cifras.</div>
+  </div>
+</section>
+
 <section id="tramite">
   <div class="contenedor">
     <div class="cabeza revelar"><div><span class="etiqueta" data-t="eTramite">Paso a paso</span><h2 data-t="tTramite">¿En qué va el trámite?</h2><p data-t="pTramite">Para ser ley, el proyecto necesita cuatro debates (dos en la Cámara y dos en el Senado), la conciliación si los textos quedan distintos y la firma del presidente.</p></div></div>
@@ -376,7 +417,7 @@ footer a{color:var(--amarillo)}
 
 <section id="propone">
   <div class="contenedor">
-    <div class="cabeza revelar"><div><span class="etiqueta" data-t="ePropone">El proyecto por dentro</span><h2 data-t="tPropone">Qué propone, en cinco frentes</h2><p data-t="pPropone">Así lo presentó el Gobierno al radicarlo. Son las cifras del texto radicado; el Congreso puede cambiarlas.</p></div></div>
+    <div class="cabeza revelar"><div><span class="etiqueta" data-t="ePropone">El proyecto por dentro</span><h2 data-t="tPropone">Qué propone, en cinco frentes</h2><p data-t="pPropone">Así lo presentó el Gobierno al radicarlo en octubre. Varias cosas cambiaron en el Congreso (la rebaja de renta a las empresas y EfectIVA se cayeron): lo que quedó está en «Lo aprobado».</p></div></div>
     <div class="pilares" id="pilares"></div>
     <div class="cifras revelar" id="cifras"></div>
   </div>
@@ -384,13 +425,18 @@ footer a{color:var(--amarillo)}
 
 <section id="bolsillo">
   <div class="contenedor">
-    <div class="cabeza revelar"><div><span class="etiqueta" data-t="eBolsillo">Cómo le toca</span><h2 data-t="tBolsillo">Su bolsillo con la Ley de Rescate</h2><p data-t="pBolsillo">Lo que cambiaría para hogares, trabajadores y empresas si el texto se aprueba como fue radicado.</p></div></div>
+    <div class="cabeza revelar"><div><span class="etiqueta" data-t="eBolsillo">Cómo le toca</span><h2 data-t="tBolsillo">Su bolsillo con la Ley de Rescate</h2><p data-t="pBolsillo">Primero, lo que quedó en el texto final aprobado. Abajo, para comparar, lo que traía el texto radicado en octubre.</p></div></div>
+    <div class="columnas revelar" style="margin-bottom:18px">
+      <div class="col mas"><h3 data-t="finalMas">Texto final: pagarán más</h3><div id="colFinMas"></div></div>
+      <div class="col menos"><h3 data-t="finalMenos">Texto final: pagarán menos o se salvan</h3><div id="colFinMenos"></div></div>
+    </div>
+    <h3 class="revelar" style="font-family:'Archivo Black';font-size:1.1rem;margin:6px 0 12px;color:var(--suave)" data-t="comoRadicado">Para comparar: lo que traía el texto radicado (29 oct 2026)</h3>
     <div class="columnas revelar">
       <div class="col mas"><h3 data-t="pagarianMas">Pagarían más</h3><div id="colMas"></div></div>
       <div class="col menos"><h3 data-t="pagarianMenos">Pagarían menos o recibirían</h3><div id="colMenos"></div></div>
     </div>
     <div class="calc revelar" id="calc">
-      <div><span class="etiqueta" data-t="eCalc">Calculadora</span><h3 data-t="tCalc">¿Cuánto le subiría el aporte a salud?</h3><p data-t="pCalc">Según la tabla del artículo 21, que regiría desde enero de 2027. Valores en pesos de 2026.</p></div>
+      <div><span class="etiqueta" data-t="eCalc">Calculadora</span><h3 data-t="tCalc">¿Cuánto le subiría el aporte a salud?</h3><p data-t="pCalc">Ojo: esta calculadora usa la tabla del texto radicado. En el texto final aprobado, quien gana menos de 4 salarios mínimos sigue pagando 4% y la tarifa sube por escalones hasta 6,5%; los independientes pagan entre 12,5% y 15%. Valores en pesos de 2026.</p></div>
       <div class="calc-campos">
         <div class="tipo" role="group"><button class="activo" data-tipo="emp" data-t="empleado">Empleado</button><button data-tipo="ind" data-t="independiente">Independiente</button></div>
         <label><span data-t="lblSalario">Salario mensual (o ingreso base de cotización)</span><input id="salario" inputmode="numeric" value="3.500.000"></label>
@@ -402,7 +448,7 @@ footer a{color:var(--amarillo)}
       <div class="caja"><h3 data-t="tRenta">Nueva tabla de renta para personas</h3><p class="mini" data-t="pRenta">Artículo 48. Se aplica sobre la renta gravable anual, después de restar exenciones y deducciones. Pesos con la UVT de 2026 ($52.374).</p><div id="tablaRenta"></div></div>
       <div class="caja"><h3 data-t="tComida">El IVA de la comida desde 2028</h3><p class="mini" data-t="pComida">Artículos 42, 46 y 106. Lo que aparece en las listas sin IVA y lo que no.</p><div id="comida"></div></div>
     </div>
-    <div class="aviso revelar" data-t="avisoBolsillo">Esto es lo que dice el proyecto radicado el 29 de octubre de 2026. Nada de esto rige todavía: solo aplica si el Congreso lo aprueba y el presidente lo sanciona, y los congresistas ya anunciaron cambios.</div>
+    <div class="aviso revelar" data-t="avisoBolsillo">Las dos columnas de arriba son el texto final aprobado el 21 de diciembre de 2026; las tablas de renta, IVA de la comida y la calculadora son del texto radicado el 29 de octubre y quedan para comparar. Nada rige todavía: falta la sanción del presidente.</div>
   </div>
 </section>
 
@@ -424,7 +470,7 @@ footer a{color:var(--amarillo)}
 
 <section id="articulos">
   <div class="contenedor">
-    <div class="cabeza revelar"><div><span class="etiqueta" data-t="eArt">El texto radicado</span><h2 data-t="tArt">La ley por dentro</h2><p data-t="pArt">106 artículos en siete títulos. Toque cada título para ver qué dicen sus artículos principales.</p></div></div>
+    <div class="cabeza revelar"><div><span class="etiqueta" data-t="eArt">El texto radicado (octubre)</span><h2 data-t="tArt">La ley por dentro</h2><p data-t="pArt">Así venían los 106 artículos radicados en octubre, en siete títulos. El texto final aprobado quedó con 166 artículos; lo que quedó está en «Lo aprobado».</p></div></div>
     <input id="buscarArt" class="buscar-art revelar" type="search" data-tp="buscarArtPh" placeholder="Buscar en los artículos: salud, IVA, DIAN…">
     <div class="titulos" id="titulos"></div>
   </div>
@@ -469,6 +515,30 @@ footer a{color:var(--amarillo)}
   </div>
 </section>
 
+<section id="peticion">
+  <div class="contenedor">
+    <div class="cabeza revelar"><div><span class="etiqueta" data-t="ePeticion">Exija respuesta</span><h2 data-t="tPeticion">Derecho de petición sobre la Ley de Rescate</h2><p data-t="pPeticion">Pregúnteles a todos los responsables qué quedó en la ley, cuánto recaudará y cómo se usarán las facultades para suprimir entidades. Llene sus datos y envíelo de una sola vez a la Presidencia, al Ministerio de Hacienda y al Congreso. Por ley deben responder en 15 días hábiles.</p></div></div>
+    <div class="peticion revelar">
+      <div class="caja">
+        <h3 data-t="tSusDatos">Sus datos</h3>
+        <label><span data-t="lNombre">Nombre completo</span><input id="pNombre" autocomplete="name"></label>
+        <label><span data-t="lCedula">Cédula</span><input id="pCedula" inputmode="numeric"></label>
+        <label><span data-t="lCiudad">Ciudad</span><input id="pCiudad" value="Caucasia, Antioquia"></label>
+        <label><span data-t="lCorreo">Correo para la respuesta</span><input id="pCorreo" type="email" autocomplete="email"></label>
+        <h3 style="margin-top:18px" data-t="tDestinos">Se envía a</h3>
+        <div class="destinos" id="destinos"></div>
+        <div class="acciones">
+          <a class="boton" id="pEnviar" href="#" data-t="pEnviar">Enviar a todos de una vez</a>
+          <a class="boton sec" id="pGmail" href="#" target="_blank" rel="noopener" data-t="pGmail">Abrir en Gmail</a>
+          <button class="boton sec" id="pCopiar" data-t="pCopiar">Copiar la carta</button>
+        </div>
+        <p class="mini" data-t="pNota">El botón abre su correo con la carta lista y todos los destinatarios. Usted la revisa y la envía desde su cuenta; la app no guarda sus datos.</p>
+      </div>
+      <div class="caja"><h3 data-t="tCarta">La carta</h3><p class="mini" data-t="pCarta">Puede editarla antes de enviarla. La carta va en español porque se dirige a entidades colombianas.</p><textarea id="pTexto"></textarea></div>
+    </div>
+  </div>
+</section>
+
 <section id="documentos">
   <div class="contenedor">
     <div class="cabeza revelar"><div><span class="etiqueta" data-t="eDocs">Fuentes oficiales</span><h2 data-t="tDocs">Documentos</h2></div></div>
@@ -501,19 +571,30 @@ const T = {
   en: {
     vp_ptag: 'Our own video · Vibras Positivas HM', vp_ptit: 'The Rescue Law and the middle class: who gains and who pays?', vp_ptxt: 'An approximation with our own estimates under a likely scenario: VAT refunds for the emerging middle class, and how much more salaried workers would pay in income tax and health contributions.', vp_c1b: '40%', vp_c1s: 'of VAT refunded to a decile 5 household (from 2028)', vp_c2b: 'Up to COP 3.5M', vp_c2s: 'monthly salary: no change in income tax or health', vp_c3b: '+COP 2.08M a year', vp_c3s: 'for a worker earning COP 6M a month (tax + health)', vp_c4b: '+COP 4.32M a year', vp_c4s: 'for a worker earning COP 10M a month', vp_pnota: 'Video made with help from Opus 5.5. Assumptions: 2026 UVT and minimum wage, salaried worker with no dependents or other deductions. Still a bill. Video in Spanish.', vp_pbtn: 'Download the video to share',
     marcaSub: 'Bill 477 of 2026 · Vibras Positivas HM', actualizar: 'Refresh',
+    mAprobado: 'What passed', mPeticion: 'Petition',
+    eAprobado: 'Final text', tAprobado: 'What Congress passed', pAprobado: 'This is how the Rescue Law ended up after the Senate-House reconciliation. It is the final text sent for presidential signature; most changes would start on January 1, 2027 if the president signs it before year-end.',
+    sello: 'PASSED', bandaTxt: 'December 21, 2026 · 166 articles · sent for presidential signature',
+    hQuedo: 'What stayed', hCambio: 'What changed in reconciliation', hCayo: 'What was dropped',
+    avisoAprobado: 'Summary based on reporting by El Tiempo, El Heraldo, Infobae and the Senate press office on December 21, 2026. It is not law yet: it still needs the president\'s signature and publication in the Official Gazette. Figures will be adjusted when the official text is published.',
+    finalMas: 'Final text: will pay more', finalMenos: 'Final text: will pay less or are spared', comoRadicado: 'For comparison: what the filed bill proposed (Oct 29, 2026)',
+    ePeticion: 'Demand an answer', tPeticion: 'Right of petition on the Rescue Law', pPeticion: 'Ask everyone responsible what ended up in the law, how much it will raise and how the powers to abolish agencies will be used. Fill in your details and send it in one go to the Presidency, the Finance Ministry and Congress. By law they must answer within 15 business days.',
+    tSusDatos: 'Your details', lNombre: 'Full name', lCedula: 'ID number (cédula)', lCiudad: 'City', lCorreo: 'Email for the reply', tDestinos: 'Sent to',
+    pEnviar: 'Send to all at once', pGmail: 'Open in Gmail', pCopiar: 'Copy the letter',
+    pNota: 'The button opens your email with the letter and all recipients ready. You review it and send it from your own account; the app does not store your data.',
+    tCarta: 'The letter', pCarta: 'You can edit it before sending. The letter is in Spanish because it goes to Colombian agencies.',
     mHoy: 'Today', mTramite: 'Progress', mPropone: 'What it proposes', mBolsillo: 'Your wallet', mVoces: 'Voices', mVideos: 'Videos', mNoticias: 'News', mDocs: 'Documents',
     h1a: 'Economic', h1b: 'Rescue Law',
-    sub: 'Bill 477 of 2026 in Colombia\'s House of Representatives. What it proposes, how it hits your wallet and where it stands in Congress, with real news every day.',
+    sub: 'Congress passed it in the early hours of December 21, 2026: 166 articles now awaiting the president\'s signature. What stayed, what was dropped, how it hits your wallet, and real news every day.',
     indDias: 'days in Congress', indPaso: 'steps of the process', indLey: 'Is it law yet?',
     eHoy: 'Today', tHoy: 'Today on the Rescue Law', enVivo: 'LIVE', cargando: 'Loading today\'s news…',
     eTramite: 'Step by step', tTramite: 'Where does it stand?',
     pTramite: 'To become law, the bill needs four debates (two in the House, two in the Senate), a reconciliation if the texts differ, and the president\'s signature.',
     ePropone: 'Inside the bill', tPropone: 'What it proposes, on five fronts',
-    pPropone: 'This is how the Government presented it when filing. These are the figures in the filed text; Congress can change them.',
+    pPropone: 'This is how the Government presented it when filing in October. Several things changed in Congress (the corporate tax cut and EfectIVA were dropped): what stayed is under «What passed».',
     eBolsillo: 'How it affects you', tBolsillo: 'Your wallet under the Rescue Law',
-    pBolsillo: 'What would change for households, workers and businesses if the text passes as filed.',
+    pBolsillo: 'First, what stayed in the final approved text. Below, for comparison, what the bill filed in October proposed.',
     pagarianMas: 'Would pay more', pagarianMenos: 'Would pay less or receive',
-    avisoBolsillo: 'This is what the bill filed on October 29, 2026 says. None of it is in force yet: it only applies if Congress passes it and the president signs it, and lawmakers have already announced changes.',
+    avisoBolsillo: 'The two columns at the top are the final text passed on December 21, 2026; the income-tax and food-VAT tables and the calculator are from the bill filed on October 29 and remain for comparison. Nothing is in force yet: the president still has to sign it.',
     eVoces: 'The debate', tVoces: 'What people say about the law', pVoces: 'Support and objections from different sectors, summarized with their source.',
     aFavor: 'In favor', conReparos: 'With objections',
     frase: 'They left us screwed as a country', fraseAutor: 'Vice President José Manuel Restrepo, when filing the law (quoted by Semana, Oct 29, 2026). The line that went viral on social media.',
@@ -521,7 +602,7 @@ const T = {
     eNoticias: 'Archive', tNoticias: 'All the news', pNoticias: 'Search by keyword: IVA (VAT), café, salud, renta, Senado… Headlines are in Spanish, as published.',
     buscarPh: 'Search the news about the law', buscarVivo: 'Live search', verMas: 'See more',
     eDocs: 'Official sources', tDocs: 'Documents', mArt: 'Articles',
-    eCalc: 'Calculator', tCalc: 'How much would your health contribution rise?', pCalc: 'Based on the table in article 21, effective January 2027. Amounts in 2026 pesos.',
+    eCalc: 'Calculator', tCalc: 'How much would your health contribution rise?', pCalc: 'Note: this calculator uses the table in the filed bill. In the final text, people earning under 4 minimum wages keep paying 4% and the rate rises in steps up to 6.5%; the self-employed pay between 12.5% and 15%. Amounts in 2026 pesos.',
     empleado: 'Employee', independiente: 'Self-employed', lblSalario: 'Monthly salary (or contribution base)',
     tRenta: 'New personal income tax table', pRenta: 'Article 48. Applies to annual taxable income, after exemptions and deductions. Pesos at the 2026 UVT (COP 52,374).',
     tComida: 'VAT on food from 2028', pComida: 'Articles 42, 46 and 106. What is on the VAT-free lists and what is not.',
@@ -530,7 +611,7 @@ const T = {
     defEstado: 'Colombia is NOT in default', defEstadoP: 'It keeps paying its debt. But its credit rating is at its lowest in over 30 years.',
     tDefHoy: 'Where we stand today', tDefEspejo: 'Countries that went through this',
     avisoDefault: 'This section explains a possible scenario, not a prediction. Analysts quoted by Bloomberg consider a Colombian default unlikely, although country risk has risen. News on the topic appears in the archive tagged Default.',
-    eArt: 'The filed text', tArt: 'Inside the law', pArt: '106 articles in seven titles. Tap each title to see what its main articles say.', buscarArtPh: 'Search the articles: salud, IVA, DIAN…',
+    eArt: 'The filed text (October)', tArt: 'Inside the law', pArt: 'This is how the 106 articles filed in October looked, in seven titles. The final approved text has 166 articles; what stayed is under «What passed».', buscarArtPh: 'Search the articles: salud, IVA, DIAN…',
     pie1: 'Citizen tracking app. It summarizes what the media and Congress publish; it is not an official Government or Congress page.',
     pie2: 'Last robot update:', horaCol: '(Colombia time)', pie3: 'Software by Vibras Positivas HM · Caucasia, Antioquia',
   }
@@ -721,10 +802,140 @@ const VOCES = {
 };
 
 const DOCS = [
+  { t: { es: 'Prensa Senado: aprobación en plenaria', en: 'Senate press: plenary approval' }, d: { es: '18 de diciembre de 2026: el Senado aprobó todo el articulado con 56 votos a favor y 24 en contra.', en: 'December 18, 2026: the Senate passed all articles 56 to 24.' }, u: 'https://www.senado.gov.co/index.php/el-senado/noticias/7853-senado-aprueba-la-ley-de-rescate-economico-con-56-votos-a-favor' },
+  { t: { es: 'Qué quedó tras la conciliación', en: 'What stayed after reconciliation' }, d: { es: 'El Heraldo, 21 de diciembre de 2026: lo que quedó, cambió y se cayó.', en: 'El Heraldo, Dec 21, 2026: what stayed, changed and was dropped.' }, u: 'https://www.elheraldo.co/politica/2026/12/21/ley-de-rescate-economico-que-quedo-que-cambio-y-que-se-cayo-tras-la-conciliacion-en-el-congreso/' },
+  { t: { es: 'Los impuestos del texto final', en: 'Taxes in the final text' }, d: { es: 'El Tiempo, 21 de diciembre de 2026: renta, IVA, consumo y fechas de vigencia.', en: 'El Tiempo, Dec 21, 2026: income tax, VAT, excise and effective dates.' }, u: 'https://www.eltiempo.com/economia/sectores/estos-son-los-impuestos-que-trae-la-ley-de-rescate-fiscal-y-tributario-aprobada-por-el-congreso-todo-lo-que-debe-saber-3610836' },
   { t: { es: 'Ficha oficial del proyecto', en: 'Official bill page' }, d: { es: 'Cámara de Representantes: número 477/2026C, estado y autor.', en: 'House of Representatives: number 477/2026C, status and author.' }, u: FICHA },
   { t: { es: 'Texto radicado (PDF)', en: 'Filed text (PDF)' }, d: { es: 'Los 106 artículos tal como se entregaron el 29 de octubre, con la firma del ministro de Hacienda.', en: 'The 106 articles as filed on October 29, signed by the Finance Minister.' }, u: PDF },
-  { t: { es: 'Senado de la República', en: 'Senate of Colombia' }, d: { es: 'Agenda de comisiones y plenarias, para cuando el proyecto llegue al Senado.', en: 'Committee and plenary agenda, for when the bill reaches the Senate.' }, u: 'https://www.senado.gov.co' },
+  { t: { es: 'Senado de la República', en: 'Senate of Colombia' }, d: { es: 'Agenda, actas y noticias oficiales del Senado.', en: 'Official Senate agenda, records and news.' }, u: 'https://www.senado.gov.co' },
 ];
+
+/* ---------- Texto final aprobado (conciliación, 21 dic 2026) ---------- */
+const APR_CIFRAS = [
+  { v: '166', t: { es: 'artículos en el texto final', en: 'articles in the final text' } },
+  { v: '128', t: { es: 'quedaron como los aprobó el Senado', en: 'kept as the Senate passed them' } },
+  { v: '34', t: { es: 'artículos modificados en la conciliación', en: 'articles changed in reconciliation' } },
+  { v: '4', t: { es: 'artículos nuevos traídos de la Cámara', en: 'new articles brought from the House' } },
+  { v: '10', t: { es: 'artículos eliminados', en: 'articles removed' } },
+  { v: '6 meses', en: '6 months', t: { es: 'de facultades al presidente para suprimir y fusionar entidades', en: 'of powers for the president to abolish and merge agencies' } },
+];
+const VOTOS = [
+  { t: { es: 'Senado · conciliación (21 dic)', en: 'Senate · reconciliation (Dec 21)' }, si: 55, no: 36 },
+  { t: { es: 'Cámara · conciliación (21 dic)', en: 'House · reconciliation (Dec 21)' }, si: 111, no: 42 },
+  { t: { es: 'Senado · plenaria (18 dic)', en: 'Senate · plenary (Dec 18)' }, si: 56, no: 24 },
+  { t: { es: 'Cámara · plenaria (19 dic)', en: 'House · plenary (Dec 19)' }, si: 102, no: 40 },
+];
+const QUEDO = [
+  { t: { es: 'Renta de personas', en: 'Personal income tax' }, d: { es: 'Nuevo escalón del 9% desde 720 UVT de renta gravable al año. Declaran renta quienes tengan ingresos brutos desde 1.040 UVT (unos $54 millones con la UVT de 2026; antes eran 1.400). La renta exenta laboral del 25% queda con tope de 630 UVT (unos $33 millones al año, antes cerca de $41 millones). Deducción por dependiente: 40 UVT.', en: 'New 9% bracket from 720 UVT of annual taxable income. Anyone with gross income from 1,040 UVT must file (about COP 54 million at the 2026 UVT; it was 1,400). The 25% labor exemption is capped at 630 UVT (about COP 33 million a year, down from about 41 million). Dependent deduction: 40 UVT.' }, f: 'El Tiempo · El Heraldo · Infobae' },
+  { t: { es: 'Aportes a salud', en: 'Health contributions' }, d: { es: 'Desde 2027 el aporte del trabajador es progresivo: quien gana menos de 4 salarios mínimos sigue en 4% y la tarifa sube por escalones hasta 6,5%. Los independientes pagan entre 12,5% y 15%. Desde el 1 de abril de 2027 quien contrata debe retener la seguridad social de los honorarios.', en: 'From 2027 worker contributions are progressive: people earning under 4 minimum wages stay at 4% and the rate rises in steps up to 6.5%. The self-employed pay between 12.5% and 15%. From April 1, 2027, whoever hires a contractor must withhold social security from fees.' }, f: 'El Heraldo · Infobae' },
+  { t: { es: 'Empresas y bancos', en: 'Businesses and banks' }, d: { es: 'La renta de las empresas sigue en 35%, con sobretasa de 5 puntos para entidades financieras y otras grandes, que puede llevarla a 40% entre 2027 y 2030. Entra el RUGE: tarifa de 20% por 16 años para grandes proyectos que arranquen en 2027 o 2028. Dividendos de más de 300 UVT al año pagan 10%.', en: 'Corporate income tax stays at 35%, with a 5-point surcharge for financial firms and other large companies that can take it to 40% from 2027 to 2030. RUGE: a 20% rate for 16 years for large projects starting in 2027 or 2028. Dividends above 300 UVT a year pay 10%.' }, f: 'El Tiempo · Infobae' },
+  { t: { es: 'IVA', en: 'VAT' }, d: { es: 'La canasta familiar sigue sin IVA. Licores y vinos: 5% los primeros cuatro meses y luego 19%. Compras internacionales de menos de 200 dólares (Shein, Temu) pagan IVA. Celulares de hasta 22 UVT y computadores de hasta 50 UVT pierden la exclusión. Nube, hosting y algunas licencias de software: 5% desde 2028.', en: 'Basic food stays VAT-free. Liquor and wine: 5% for the first four months, then 19%. Foreign online purchases under US$200 (Shein, Temu) pay VAT. Phones up to 22 UVT and computers up to 50 UVT lose the exclusion. Cloud, hosting and some software licenses: 5% from 2028.' }, f: 'El Tiempo · El Heraldo' },
+  { t: { es: 'Cerveza, gaseosas, cigarrillo y vapeadores', en: 'Beer, soda, cigarettes and vapes' }, d: { es: 'Cerveza: se mantiene el 48% y se suma $40 por grado de alcohol en cada 330 cc desde el 1 de mayo de 2027 (las cervecerías artesanales independientes quedan por fuera). Bebidas azucaradas: impuesto por gramos de azúcar añadido desde 2027. Cigarrillo: $9.500 por cajetilla de 20 desde julio de 2027. Líquido de vapeo: $2.000 por mililitro.', en: 'Beer: the 48% stays, plus COP 40 per alcohol degree per 330 cc from May 1, 2027 (independent craft breweries excluded). Sugary drinks: tax by grams of added sugar from 2027. Cigarettes: COP 9,500 per 20-pack from July 2027. Vape liquid: COP 2,000 per milliliter.' }, f: 'El Tiempo · Infobae' },
+  { t: { es: 'Airbnb y alojamiento por plataformas', en: 'Airbnb and platform lodging' }, d: { es: 'Impuesto al consumo del 16% desde el 1 de julio de 2027 cuando el anfitrión es persona natural que no cobra IVA. Los arriendos de vivienda quedan por fuera.', en: '16% consumption tax from July 1, 2027 when the host is an individual who does not charge VAT. Residential rentals are excluded.' }, f: 'El Tiempo' },
+  { t: { es: 'Un Estado más pequeño', en: 'A smaller State' }, d: { es: 'Seis meses de facultades al presidente para suprimir, fusionar o escindir ministerios, superintendencias y agencias, con estudios técnicos y protección a madres cabeza de familia, personas con discapacidad y prepensionados (sin tocar la Fuerza Pública). Contratos de prestación de servicios: 50% menos en 2027. Gastos de personal: 20% menos en 2028. Arriendos de entidades: 10%, 20% y 30% menos de 2027 a 2029. Meta: ahorrar al menos 2% del PIB a 2030.', en: 'Six months of powers for the president to abolish, merge or split ministries, superintendencies and agencies, with technical studies and protection for single parents, people with disabilities and workers close to retirement (armed forces excluded). Service contracts: 50% less in 2027. Payroll: 20% less in 2028. Agency leases: 10%, 20% and 30% less from 2027 to 2029. Goal: save at least 2% of GDP by 2030.' }, f: 'El Heraldo · Infobae' },
+  { t: { es: 'Alivios con la DIAN', en: 'Relief with the DIAN' }, d: { es: 'Quien debía a la DIAN al 30 de septiembre de 2026 puede ponerse al día pagando impuesto e intereses hasta el 30 de junio de 2027 y solo el 5% de las sanciones, o pedir un acuerdo de pago con 10% de cuota inicial.', en: 'Anyone who owed the DIAN as of September 30, 2026 can settle by paying tax and interest by June 30, 2027 and only 5% of penalties, or request a payment plan with a 10% down payment.' }, f: 'El Tiempo' },
+  { t: { es: 'IVA Cero (piloto)', en: 'Zero VAT (pilot)' }, d: { es: 'Durante 12 meses, un grupo de personas en pobreza o vulnerabilidad que defina el Gobierno compra sin IVA hasta 3 UVT al mes. Reemplaza a EfectIVA, que se cayó en el Congreso.', en: 'For 12 months, a group of people in poverty or vulnerability chosen by the Government can buy up to 3 UVT a month VAT-free. It replaces EfectIVA, which was dropped in Congress.' }, f: 'El Tiempo · Infobae' },
+];
+const CAMBIO = [
+  { t: { es: 'Impuesto al carbono', en: 'Carbon tax' }, d: { es: 'Quedó solo para hidrógeno, productos asfálticos y plásticos. Cemento, acero, aluminio y fertilizantes salieron, para no encarecer los abonos del campo.', en: 'Limited to hydrogen, asphalt products and plastics. Cement, steel, aluminum and fertilizers were left out, so farm inputs do not get pricier.' }, f: 'El Heraldo · Red+' },
+  { t: { es: 'Cigarrillo', en: 'Cigarettes' }, d: { es: 'Se acogió la versión de la Cámara: $9.500 por cajetilla desde julio de 2027, en vez del aumento por etapas hasta 2029 que traía el Senado.', en: 'The House version was adopted: COP 9,500 per pack from July 2027, instead of the Senate\'s gradual increase through 2029.' }, f: 'El Heraldo' },
+  { t: { es: '4x1.000', en: 'Financial transactions tax (4x1,000)' }, d: { es: 'Quedan exentos los traslados entre cuentas del mismo titular, aunque sean de bancos distintos. Se puede descontar de la renta el 50% de lo que se pague.', en: 'Transfers between accounts of the same holder are exempt, even across banks. Half of what is paid can be deducted from income tax.' }, f: 'El Heraldo · Infobae' },
+  { t: { es: 'Cámaras de comercio', en: 'Chambers of commerce' }, d: { es: 'Se dejaron las tarifas más progresivas de la Cámara, en vez del descuento fijo de 12% para micro y pequeñas empresas que proponía el Senado.', en: 'The House\'s more progressive fees were kept, instead of the Senate\'s flat 12% discount for micro and small businesses.' }, f: 'El Heraldo' },
+];
+const CAYO = [
+  { t: { es: 'Impuesto a la riqueza', en: 'Wealth tax (riqueza)' }, d: { es: 'La Cámara lo había revivido para patrimonios de más de $3.700 millones; en la conciliación se eliminó.', en: 'The House had revived it for net worth above COP 3.7 billion; it was removed in reconciliation.' }, f: 'Infobae · El Heraldo' },
+  { t: { es: 'Impuesto al patrimonio', en: 'Equity tax (patrimonio)' }, d: { es: 'Se deroga desde el 1 de enero de 2027. Lo que se debe de años anteriores se sigue cobrando.', en: 'Repealed from January 1, 2027. Amounts owed from earlier years must still be paid.' }, f: 'El Tiempo · Infobae' },
+  { t: { es: 'Rebaja de renta a las empresas', en: 'Corporate tax cut' }, d: { es: 'El Gobierno proponía bajarla de 35% a 31%; se quedó en 35%.', en: 'The Government proposed cutting it from 35% to 31%; it stayed at 35%.' }, f: 'El Colombiano' },
+  { t: { es: 'EfectIVA y el IVA a la canasta', en: 'EfectIVA and VAT on food' }, d: { es: 'Desaparecieron la devolución EfectIVA y el paso de productos de la canasta al 19%.', en: 'The EfectIVA refund and moving food items to 19% were both dropped.' }, f: 'El Colombiano' },
+  { t: { es: 'Gasolina y ACPM', en: 'Gasoline and diesel' }, d: { es: 'Se cayó el ajuste gradual de precios a los internacionales en 18 meses.', en: 'The gradual 18-month alignment with international prices was dropped.' }, f: 'El Heraldo · Infobae' },
+  { t: { es: 'SOAT', en: 'SOAT insurance' }, d: { es: 'No se quitaron los descuentos; sigue el beneficio del 50% para motos de bajo cilindraje.', en: 'Discounts were not removed; the 50% benefit for small motorcycles stays.' }, f: 'El Heraldo' },
+  { t: { es: 'Boletas de conciertos y partidos', en: 'Concert and match tickets' }, d: { es: 'No se aprobó el IVA del 19% a las boletas de eventos culturales y deportivos.', en: 'The 19% VAT on cultural and sports tickets was not approved.' }, f: 'El Heraldo' },
+  { t: { es: 'Cajas de compensación', en: 'Family compensation funds' }, d: { es: 'Se cayó el traslado de 0,5 puntos de los aportes de los empleadores a las cajas hacia la Adres.', en: 'Moving 0.5 points of employer contributions from the funds to Adres was dropped.' }, f: 'El Heraldo' },
+];
+const FIN_MAS = [
+  { t: { es: 'Asalariados de ingresos medios y altos', en: 'Middle and high earners' }, d: { es: 'Escalón del 9% en renta, menos renta exenta y más aporte a salud desde 4 salarios mínimos.', en: '9% income-tax bracket, a smaller exemption and higher health contributions from 4 minimum wages.' }, f: 'El Tiempo · El Heraldo' },
+  { t: { es: 'Más gente declarando renta', en: 'More people filing' }, d: { es: 'El tope para declarar baja a 1.040 UVT de ingresos brutos al año.', en: 'The filing threshold drops to 1,040 UVT of gross income a year.' }, f: 'El Heraldo' },
+  { t: { es: 'Quien compra en Shein y Temu', en: 'Shein and Temu shoppers' }, d: { es: 'Las compras de menos de 200 dólares pagan IVA y la plataforma lo cobra al pagar.', en: 'Purchases under US$200 pay VAT, charged by the platform at checkout.' }, f: 'El Tiempo' },
+  { t: { es: 'Licor, cerveza, gaseosa, cigarrillo y vapeo', en: 'Liquor, beer, soda, cigarettes and vapes' }, d: { es: 'Todos suben durante 2027, cada uno en su fecha.', en: 'All rise during 2027, each on its own date.' }, f: 'El Tiempo' },
+  { t: { es: 'Bancos y grandes empresas', en: 'Banks and large companies' }, d: { es: 'Sobretasa que puede llevar su renta al 40% hasta 2030. Dividendos de más de 300 UVT al 10%.', en: 'A surcharge that can take their rate to 40% through 2030. Dividends above 300 UVT at 10%.' }, f: 'El Tiempo · El Heraldo' },
+  { t: { es: 'Anfitriones de Airbnb', en: 'Airbnb hosts' }, d: { es: '16% de impuesto al consumo desde julio de 2027.', en: '16% consumption tax from July 2027.' }, f: 'El Tiempo' },
+];
+const FIN_MENOS = [
+  { t: { es: 'La canasta familiar', en: 'Basic food' }, d: { es: 'Sigue sin IVA. También las boletas de cine, conciertos y partidos y la veterinaria de mascotas.', en: 'Stays VAT-free, as do cinema, concert and match tickets and pet veterinary care.' }, f: 'El Tiempo' },
+  { t: { es: 'Quien gana menos de 4 salarios mínimos', en: 'People earning under 4 minimum wages' }, d: { es: 'Sigue pagando 4% de salud.', en: 'Keeps paying 4% for health.' }, f: 'El Heraldo · Infobae' },
+  { t: { es: 'Deudores de la DIAN', en: 'People who owe the DIAN' }, d: { es: 'Pueden ponerse al día pagando solo el 5% de las sanciones hasta el 30 de junio de 2027.', en: 'Can settle paying only 5% of penalties by June 30, 2027.' }, f: 'El Tiempo' },
+  { t: { es: 'Quien tenía impuesto al patrimonio', en: 'Equity-tax payers' }, d: { es: 'Se deroga desde 2027 y no llegó el impuesto a la riqueza.', en: 'Repealed from 2027, and the wealth tax did not pass.' }, f: 'El Tiempo · Infobae' },
+  { t: { es: 'Transportadores pequeños', en: 'Small transport operators' }, d: { es: 'Exención temporal de IVA para reponer uno o dos vehículos de servicio público o de carga, chatarrizando el viejo.', en: 'Temporary VAT exemption to replace one or two public or cargo vehicles, scrapping the old one.' }, f: 'El Tiempo' },
+  { t: { es: 'Bicis, patinetas y motos eléctricas', en: 'E-bikes, scooters and e-motorbikes' }, d: { es: 'Las de hasta 500 UVT siguen sin IVA.', en: 'Those up to 500 UVT stay VAT-free.' }, f: 'El Tiempo' },
+  { t: { es: 'Quien pasa plata entre sus cuentas', en: 'People moving money between their own accounts' }, d: { es: 'No paga 4x1.000, aunque las cuentas sean de bancos distintos.', en: 'No 4x1,000 tax, even across different banks.' }, f: 'El Heraldo' },
+];
+
+/* Derecho de petición: correos oficiales verificados (dic 2026) */
+const DESTINOS = [
+  { n: 'Presidencia de la República', c: { es: 'Sanciona la ley y usa las facultades para suprimir entidades', en: 'Signs the law and uses the powers to abolish agencies' }, e: 'contacto@presidencia.gov.co' },
+  { n: 'Ministerio de Hacienda y Crédito Público', c: { es: 'Autor del proyecto · ministro Miguel Gómez Martínez', en: 'Author of the bill · Minister Miguel Gómez Martínez' }, e: 'relacionciudadano@minhacienda.gov.co' },
+  { n: 'Congreso de la República (Senado y Cámara)', c: { es: 'Buzón oficial de PQRSD del Congreso', en: 'Official Congress petitions inbox' }, e: 'atencionciudadanacongreso@senado.gov.co' },
+];
+function cartaPeticion() {
+  const v = id => ($(id).value || '').trim();
+  const nombre = v('#pNombre') || '[NOMBRE COMPLETO]', cc = v('#pCedula') || '[CÉDULA]', ciudad = v('#pCiudad') || '[CIUDAD]', correo = v('#pCorreo') || '[CORREO]';
+  const fecha = new Intl.DateTimeFormat('es-CO', { timeZone: ZONA, day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  return `${ciudad}, ${fecha}
+
+Señores
+PRESIDENCIA DE LA REPÚBLICA
+MINISTERIO DE HACIENDA Y CRÉDITO PÚBLICO
+MESAS DIRECTIVAS DEL SENADO DE LA REPÚBLICA Y DE LA CÁMARA DE REPRESENTANTES
+Bogotá D. C.
+
+Asunto: Derecho de petición — Ley de Rescate Económico (Proyecto de Ley 477 de 2026 Cámara – 328 de 2026 Senado)
+
+Yo, ${nombre}, identificado(a) con cédula de ciudadanía ${cc}, en ejercicio del derecho fundamental de petición consagrado en el artículo 23 de la Constitución Política y regulado por la Ley 1755 de 2015, respetuosamente solicito a cada una de sus entidades, en lo de su competencia, la siguiente información sobre la Ley de Rescate Económico, cuyo informe de conciliación fue aprobado por las plenarias del Congreso el 21 de diciembre de 2026:
+
+1. Copia del texto definitivo conciliado (166 artículos) y la fecha prevista para su sanción y publicación en el Diario Oficial.
+
+2. El recaudo y el ahorro fiscal estimados para 2027, discriminados por medida (renta de personas, aportes a salud, IVA, impuestos al consumo, sobretasa a empresas y recortes de gasto), con los documentos técnicos que soportan esas cifras.
+
+3. Cuánto más pagará al año, entre renta y aportes a salud, un trabajador asalariado que gane 2, 4, 6 y 10 salarios mínimos mensuales, según el texto aprobado.
+
+4. Los estudios técnicos que soportarán el uso de las facultades extraordinarias por seis meses para suprimir, fusionar o escindir entidades; la lista preliminar de entidades que se evalúan, el número de empleos que se suprimirían y las medidas de protección para madres y padres cabeza de familia, personas con discapacidad y prepensionados.
+
+5. El cronograma de entrada en vigencia de cada medida y la forma como se seleccionarán los beneficiarios del piloto «IVA Cero».
+
+6. Los mecanismos de seguimiento y rendición de cuentas al Congreso y a la ciudadanía sobre los ahorros obtenidos con la reorganización del Estado.
+
+Si alguna de estas preguntas no es de su competencia, solicito darle traslado a la entidad competente, como lo ordena el artículo 21 de la Ley 1755 de 2015, e informarme de ello.
+
+Recibiré la respuesta en el correo electrónico ${correo}, dentro del término de quince (15) días hábiles previsto en la ley.
+
+Atentamente,
+
+${nombre}
+C. C. ${cc}
+${ciudad}
+${correo}`;
+}
+function pintarAprobado() {
+  $('#aprCifras').innerHTML = APR_CIFRAS.map(c => `<div class="cifra-c"><b>${esc(idioma === 'en' && c.en ? c.en : c.v)}</b><span>${esc(L(c.t))}</span></div>`).join('');
+  $('#votos').innerHTML = VOTOS.map(x => { const t = x.si + x.no, ps = (x.si / t * 100).toFixed(1); return `<div class="voto"><h4>${esc(L(x.t))}</h4><div class="barra-v"><div class="si" style="width:${ps}%"></div><div class="no" style="width:${(100 - ps).toFixed(1)}%"></div></div><small><span style="color:var(--verde)">${idioma === 'en' ? 'Yes' : 'Sí'} ${x.si}</span><span style="color:#ff8b9b">No ${x.no}</span></small></div>`; }).join('');
+  const item = x => `<div class="item"><b>${esc(L(x.t))}</b><p>${esc(L(x.d))}</p><small>${idioma === 'en' ? 'Source' : 'Fuente'}: ${esc(x.f)}</small></div>`;
+  $('#colQuedo').innerHTML = QUEDO.map(item).join('');
+  $('#colCambio').innerHTML = CAMBIO.map(item).join('');
+  $('#colCayo').innerHTML = CAYO.map(item).join('');
+  $('#colFinMas').innerHTML = FIN_MAS.map(item).join('');
+  $('#colFinMenos').innerHTML = FIN_MENOS.map(item).join('');
+}
+let cartaEditada = false;
+setTimeout(() => { ['#pNombre', '#pCedula', '#pCiudad', '#pCorreo'].forEach(id => $(id).addEventListener('input', () => { if (!cartaEditada) $('#pTexto').value = cartaPeticion(); })); $('#pTexto').addEventListener('input', () => { cartaEditada = true; }); }, 0);
+function pintarPeticion() {
+  $('#destinos').innerHTML = DESTINOS.map(d => `<div><b>${esc(d.n)}</b><small>${esc(L(d.c))} · ${esc(d.e)}</small></div>`).join('');
+  if (!cartaEditada) $('#pTexto').value = cartaPeticion();
+  const para = DESTINOS.map(d => d.e).join(','), asunto = 'Derecho de petición — Ley de Rescate Económico (PL 477 de 2026 Cámara)';
+  const cuerpo = () => $('#pTexto').value;
+  $('#pEnviar').onclick = e => { e.preventDefault(); location.href = `mailto:${para}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo())}`; };
+  $('#pGmail').onclick = e => { e.currentTarget.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(para)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo())}`; };
+  $('#pCopiar').onclick = async () => { try { await navigator.clipboard.writeText(`Para: ${para}\nAsunto: ${asunto}\n\n${cuerpo()}`); toast(idioma === 'en' ? 'Letter copied' : 'Carta copiada'); } catch { $('#pTexto').select(); } };
+}
 
 /* ---------- Utilidades ---------- */
 const $ = s => document.querySelector(s);
@@ -808,6 +1019,7 @@ function pintarIndicadores() {
   const actual = PASOS.find(s => !p[s.id]?.hecho);
   $('#estadoTxt').textContent = esLey ? (idioma === 'en' ? 'It is now law' : 'Ya es ley de la República')
     : hundido ? (idioma === 'en' ? 'The bill sank' : 'El proyecto se hundió')
+    : actual?.id === 'sancion' ? (idioma === 'en' ? 'Passed by Congress · next: presidential signature' : 'Aprobada por el Congreso · sigue: sanción presidencial')
     : (idioma === 'en' ? 'In Congress · next: ' : 'En el Congreso · sigue: ') + L(actual?.t || PASOS[0].t).toLowerCase();
 }
 
@@ -976,7 +1188,7 @@ function pintarArticulos() {
 
 function pintarTodo() {
   traducirInterfaz();
-  pintarPortada(); pintarIndicadores(); pintarCinta(); pintarHoy(); pintarTramite(); pintarPilares(); pintarBolsillo(); pintarCalc(); pintarRenta(); pintarComida(); pintarDefault(); pintarArticulos(); pintarVoces(); pintarVideos(); pintarLista(); pintarDocs();
+  pintarPortada(); pintarIndicadores(); pintarCinta(); pintarHoy(); pintarAprobado(); pintarTramite(); pintarPilares(); pintarBolsillo(); pintarCalc(); pintarRenta(); pintarComida(); pintarDefault(); pintarArticulos(); pintarVoces(); pintarVideos(); pintarLista(); pintarDocs(); pintarPeticion();
   if (datos.actualizado) $('#ultima').textContent = new Intl.DateTimeFormat(idioma === 'en' ? 'en-US' : 'es-CO', { timeZone: ZONA, dateStyle: 'medium', timeStyle: 'short' }).format(new Date(datos.actualizado));
   observar();
 }

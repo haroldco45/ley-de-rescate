@@ -35,6 +35,7 @@ const TEMAS = [
   { tema: 'Ley de Rescate', q: Q, dias: 7 },
   { tema: 'Ley de Rescate', q: '"Miguel Gómez" Hacienda ley', dias: 7 },
   { tema: 'Congreso', q: '"ley de rescate" Cámara OR Senado OR ponencia OR debate', dias: 14 },
+  { tema: 'Sanción', q: '"ley de rescate" sanción OR sancionó OR "Diario Oficial" OR "ya es ley" OR "facultades extraordinarias"', dias: 14 },
   { tema: 'Impuestos', q: '"ley de rescate" IVA OR renta OR impuesto OR EfectIVA', dias: 14 },
   { tema: 'Default', q: 'Colombia default OR "cesación de pagos" OR "calificación crediticia" deuda', dias: 7 },
 ];
@@ -43,6 +44,7 @@ const BING = [
   { tema: 'Ley de Rescate', q: '"Ley de Rescate Económico"' },
   { tema: 'Impuestos', q: 'Ley de Rescate IVA Colombia' },
   { tema: 'Congreso', q: 'Ley de Rescate Congreso ponencia' },
+  { tema: 'Sanción', q: 'Ley de Rescate sanción presidencial De la Espriella' },
   { tema: 'Default', q: 'Colombia riesgo default deuda' },
 ];
 const MEDIOS = [
